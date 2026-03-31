@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yoga Wellness Studio</title>
+
+<style>
+html{scroll-behavior:smooth;}
+body{
+  font-family:Arial;
+  margin:0;
+  background:#f4f7f6;
+  color:#333;
+  transition:0.3s;
+  overflow-x:hidden;
+}
+
+/* DARK MODE */
+.dark{
+  background:#121212;
+  color:white;
+}
+.dark .pose-card,
+.dark form{
+  background:#1e1e1e;
+  color:white;
+}
+.dark nav{
+  background:#0f1f22;
+}
+
+/* HEADER */
+header{
+  background:#2b7a78;
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px;
+  flex-wrap:wrap;
+}
+header h1{margin:0;}
+.toggle{
+  cursor:pointer;
+  background:white;
+  border:none;
+  padding:8px 12px;
+  border-radius:5px;
+}
+
+/* NAV */
+nav{
+  background:#17252a;
+  text-align:center;
+  padding:10px;
+}
+nav a{
+  color:white;
+  margin:10px;
+  text-decoration:none;
+  font-weight:bold;
+}
+nav a:hover{color:#3aafa9;}
+
+/* HERO */
+.hero{
+  height:420px;
+  background:url("https://images.unsplash.com/photo-1544367567-0f2fcb009e0b") center/cover;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  text-align:center;
+  animation:fade 3s;
+}
+.hero h1{
+  font-size:50px;
+  background:rgba(0,0,0,0.5);
+  padding:20px;
+  border-radius:10px;
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* SECTIONS */
+section{padding:50px 10%;}
+
+/* POSES */
+.poses{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.pose-card{
+  background:white;
+  border-radius:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  overflow:hidden;
+  transition:0.3s;
+}
+.pose-card:hover{transform:scale(1.05);}
+.pose-card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+.pose-card h3{padding:10px;}
+.pose-card p{padding:0 10px 15px;}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:15px;
+}
+.gallery img{
+  width:100%;
+  border-radius:10px;
+  transition:0.3s;
+}
+.gallery img:hover{transform:scale(1.05);}
+
+/* BMI */
+.bmi input{
+  padding:10px;
+  margin:10px;
+  width:200px;
+  border-radius:5px;
+  border:1px solid #ccc;
+}
+.bmi button{
+  padding:10px 20px;
+  background:#2b7a78;
+  color:white;
+  border:none;
+  cursor:pointer;
+  border-radius:5px;
+}
+
+/* VIDEOS */
+iframe{
+  max-width:100%;
+  border:none;
+  margin:10px;
+}
+
+/* FOOTER */
+footer{
+  background:#17252a;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+/* LOGIN OVERLAY MODERN STYLE */
+#loginOverlay{
+  position:fixed;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.8);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+}
+#loginOverlay .forms{
+  background:white;
+  border-radius:15px;
+  padding:40px;
+  max-width:800px;
+  width:90%;
+  box-shadow:0 15px 40px rgba(0,0,0,0.3);
+  text-align:center;
+}
+#loginOverlay h2{
+  margin-bottom:30px;
+  font-size:28px;
+  color:#2b7a78;
+}
+.form-container{
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+form{
+  background:#f4f7f6;
+  padding:25px 20px;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  width:280px;
+  transition:transform 0.3s;
+}
+form:hover{transform:translateY(-5px);}
+form h3{
+  margin-bottom:20px;
+  color:#17252a;
+}
+form input{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:15px;
+}
+.login-btn{
+  background:#2b7a78;
+  color:white;
+}
+.login-btn:hover{background:#3aafa9;}
+.signup-btn{
+  background:#17252a;
+  color:white;
+}
+.signup-btn:hover{background:#3aafa9;}
+.close-text{
+  margin-top:20px;
+  cursor:pointer;
+  color:#555;
+  font-weight:bold;
+}
+.close-text:hover{
+  color:#2b7a78;
+  text-decoration:underline;
+}
+/* Dark Mode for Login */
+.dark #loginOverlay .forms{
+  background:#1e1e1e;
+}
+.dark #loginOverlay h2{color:white;}
+.dark form{
+  background:#2a2a2a;
+  color:white;
+}
+.dark form h3{color:white;}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if(localStorage.getItem('darkMode') === 'true') document.body.classList.add('dark');
+  document.querySelector(".toggle").textContent = document.body.classList.contains("dark") ? "☀️ Mode" : "🌙 Mode";
+  console.log("Yoga Wellness Studio Loaded Successfully");
+});
+
+/* DARK MODE */
+function toggleMode(){
+  document.body.classList.toggle("dark");
+  localStorage.setItem('darkMode', document.body.classList.contains('dark'));
+  document.querySelector(".toggle").textContent = document.body.classList.contains("dark") ? "☀️ Mode" : "🌙 Mode";
+}
+
+/* BMI CALCULATOR */
+function calculateBMI(){
+  let height=parseFloat(document.getElementById("height").value);
+  let weight=parseFloat(document.getElementById("weight").value);
+  if(!height || height<=0 || !weight || weight<=0){alert("Please enter valid height and weight");return;}
+  let h=height/100;
+  let bmi=weight/(h*h);
+  let msg="";
+  if(bmi<18.5) msg="Underweight";
+  else if(bmi<25) msg="Healthy";
+  else if(bmi<30) msg="Overweight";
+  else msg="Obese";
+  document.getElementById("result").innerHTML="Your BMI: "+bmi.toFixed(2)+" ("+msg+")";
+}
+
+/* LOGIN/SIGNUP DEMO */
+function loginUser(){
+  document.getElementById("loginOverlay").style.display="none";
+  alert("Login Successful (Demo)");
+}
+function signupUser(){
+  document.getElementById("loginOverlay").style.display="none";
+  alert("Account Created (Demo)");
+}
+</script>
+</head>
+<body>
+
+<!-- LOGIN OVERLAY -->
+<div id="loginOverlay">
+  <div class="forms">
+    <h2>Login or Signup</h2>
+    <div class="form-container">
+      <form onsubmit="loginUser(); return false;">
+        <h3>Login</h3>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button class="login-btn">Login</button>
+      </form>
+      <form onsubmit="signupUser(); return false;">
+        <h3>Create Account</h3>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button class="signup-btn">Sign Up</button>
+      </form>
+    </div>
+    <p class="close-text" onclick="document.getElementById('loginOverlay').style.display='none'">✖ Close</p>
+  </div>
+</div>
+
+<header>
+  <div>
+    <h1>Yoga Wellness Studio</h1>
+    <p>Balance Your Mind & Body</p>
+  </div>
+  <button class="toggle" onclick="toggleMode()">🌙 Mode</button>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#poses">Yoga Poses</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#bmi">BMI</a>
+  <a href="#videos">Videos</a>
+  <a href="#login" onclick="document.getElementById('loginOverlay').style.display='flex'">Login</a>
+</nav>
+
+<div class="hero">
+  <h1>Find Your Inner Peace</h1>
+  <p>Practice Yoga Everyday</p>
+</div>
+
+<section id="about">
+<h2>About Yoga</h2>
+<p>Yoga improves flexibility, strength, breathing and mental health. Daily practice helps reduce stress and improves body balance.</p>
+</section>
+
+<section id="poses">
+<h2>Yoga Poses</h2>
+<div class="poses">
+  <div class="pose-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJz0GupHGBywFEdx5y6J6GaDkO7lOpEkHsxA&s"><h3>Mountain Pose</h3><p>Improves posture and balance.</p></div>
+  <div class="pose-card"><img src="https://www.powerflow-yoga.com/wp-content/uploads/AdobeStock_142783397-1500x1000.jpeg"><h3>Downward Dog</h3><p>Strengthens arms and legs.</p></div>
+  <div class="pose-card"><img src="https://cdn.yogajournal.com/wp-content/uploads/2022/01/Tree-Pose_Alt-1_2400x1350_Andrew-Clark.jpeg?auto=webp&width=3840&quality=75&fit=cover"><h3>Tree Pose</h3><p>Improves focus and balance.</p></div>
+  <div class="pose-card"><img src="https://rishikeshashtangayogaschool.com/blog/wp-content/uploads/2021/11/cobra-pose_11zon.jpg"><h3>Cobra Pose</h3><p>Strengthens spine.</p></div>
+  <div class="pose-card"><img src="https://cdn.yogajournal.com/wp-content/uploads/2021/10/Childs-Pose_Andrew-Clark_1.jpg?auto=webp&width=3840&quality=75&fit=cover"><h3>Child Pose</h3><p>Relaxes body and mind.</p></div>
+  <div class="pose-card"><img src="https://cdn.yogajournal.com/wp-content/uploads/2021/11/YJ_Bridge-Pose_Andrew-Clark_2400x1350.png?auto=webp&width=3840&quality=75&fit=cover"><h3>Bridge Pose</h3><p>Strengthens back muscles.</p></div>
+  <div class="pose-card"><img src="https://www.theyogacollective.com/wp-content/uploads/2019/10/5850642685417750730_IMG_8904-1-1200x800.jpg"><h3>Triangle Pose</h3><p>Improves flexibility.</p></div>
+  <div class="pose-card"><img src="https://www.verywellfit.com/thmb/56AayW1tVPCe7jSaIq8GB5xvJg4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Verywell-03-3567198-Warrior2-aa285698e49a48e5b9e7cb890ae26bb3.jpg"><h3>Warrior Pose</h3><p>Builds strength and endurance.</p></div>
+  <div class="pose-card"><img src="https://cdn.yogajournal.com/wp-content/uploads/2021/11/Uttanasana-Pose_Andrew-Clark_2400x1350.jpeg?auto=webp&width=3840&quality=75&fit=cover"><h3>Forward Bend</h3><p>Improves digestion.</p></div>
+  <div class="pose-card"><img src="https://cdn.yogajournal.com/wp-content/uploads/2021/12/Lotus-Pose_Mod-1_Andrew-Clark_2400x1350.jpeg?width=730"><h3>Lotus Pose</h3><p>Best for meditation.</p></div>
+</div>
+</section>
+
+<section id="gallery">
+<h2>Yoga Gallery</h2>
+<div class="gallery">
+  <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773">
+  <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597">
+  <img src="https://images.unsplash.com/photo-1518611012118-f2f9b7c9b1b7">
+  <img src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3">
+</div>
+</section>
+
+<section id="bmi" class="bmi">
+<h2>BMI Calculator</h2>
+<input type="number" id="height" placeholder="Height (cm)">
+<input type="number" id="weight" placeholder="Weight (kg)">
+<br>
+<button onclick="calculateBMI()">Calculate BMI</button>
+<h3 id="result"></h3>
+</section>
+
+<section id="videos">
+<h2>Yoga Practice Videos</h2>
+<iframe width="400" height="250" src="https://www.youtube.com/embed/v7AYKMP6rOE"></iframe>
+<iframe width="400" height="250" src="https://www.youtube.com/embed/sTANio_2E0Q"></iframe>
+</section>
+
+<footer>
+<p>© 2026 Yoga Wellness Studio | Powered by Kunal & Dhanashree</p>
+</footer>
+
+</body>
+</html>
